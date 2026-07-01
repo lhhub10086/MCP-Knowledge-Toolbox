@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "knowledge-toolbox": {
+      "command": "python",
+      "args": ["scripts/run_mcp_server.py", "--config", "configs/default.yaml"]
+    }
+  }
+}
+

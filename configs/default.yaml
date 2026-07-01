@@ -1,0 +1,40 @@
+server:
+  name: "mcp-knowledge-toolbox"
+  transport: "stdio"
+  log_level: "INFO"
+storage:
+  workspace: "data"
+  raw_dir: "data/raw"
+  parsed_dir: "data/parsed"
+  index_dir: "data/index"
+  sqlite_path: "data/index/metadata.db"
+parser:
+  default_parser: "pymupdf"
+  enable_mineru: false
+  keep_markdown: true
+chunking:
+  strategy: "section"
+  chunk_size: 800
+  chunk_overlap: 120
+retrieval:
+  vector_store: "local-json"
+  embedding_provider: "sentence-transformers"
+  embedding_model: "BAAI/bge-small-zh-v1.5"
+  top_k: 5
+  hybrid_alpha: 0.6
+  enable_bm25: true
+  enable_rerank: true
+  reranker_model: "simple-overlap"
+llm:
+  provider: "none"
+  model: ""
+  api_key_env: "OPENAI_API_KEY"
+  base_url: ""
+security:
+  allowed_paths:
+    - "data/raw"
+    - "data/parsed"
+  max_file_size_mb: 100
+cache:
+  enable_cache: false
+  backend: "memory"

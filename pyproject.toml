@@ -1,0 +1,14 @@
+[project]
+name = "mcp-knowledge-toolbox"
+version = "0.1.0"
+description = "Local knowledge base MCP tools for Agent clients"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+mcp-knowledge-toolbox = "mcp_knowledge_toolbox.server:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
